@@ -1,0 +1,117 @@
+<!-- ========================= -->
+<!-- index.html -->
+<!-- ========================= -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BuildCheck</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a href="feedback.html" class="link-feedback">Página de Feedback</a>
+
+  <div class="phone">
+    <h2>Funcionário da Obra</h2>
+
+    <div class="item">
+      <span>Serviço:</span>
+      <span>Instalação Hidráulica</span>
+    </div>
+
+    <div class="item">
+      <span>Status:</span>
+      <span id="statusFuncionario" class="erro">Aguardando análise</span>
+    </div>
+
+    <div class="message" id="mensagemFuncionario">
+      Nenhuma observação recebida.
+    </div>
+
+    <div class="upload">
+      <p>Tirar/Enviar Foto:</p>
+      <input type="file" id="uploadFoto" accept="image/*">
+    </div>
+
+    <button id="btnEnviar">Enviar para o Engenheiro</button>
+  </div>
+
+  <div class="computer">
+    <h2>Painel do Engenheiro</h2>
+
+    <div class="photo-preview"> <img q id="previewEngenheiro" src="https://via.placeholder.com/500x240?text=Foto+da+Obra" alt="Foto da obra" onclick="abrirImagem(this.src)" > </div>
+
+    <div class="item">
+      <span>Piso Nivelado</span>
+      <span class="ok">✔</span>
+    </div>
+
+    <div class="item">
+      <span>Teste Hidráulico</span>
+      <span class="erro">✖</span>
+    </div>
+
+
+    <textarea placeholder="Digite aqui a correção ou orientação para o funcionário..."></textarea>
+
+    <div class="actions">
+      <button class="approve" id="btnAprovar">Aprovar</button>
+      <button class="reject" id="btnRecusar">Solicitar Correção</button>
+    </div>
+  </div>
+
+<script>
+const uploadFoto = document.getElementById('uploadFoto');
+const btnEnviar = document.getElementById('btnEnviar');
+const btnAprovar = document.getElementById('btnAprovar');
+const btnRecusar = document.getElementById('btnRecusar');
+const statusFuncionario = document.getElementById('statusFuncionario');
+const mensagemFuncionario = document.getElementById('mensagemFuncionario');
+const textareaCorrecao = document.querySelector('textarea');
+const previewEngenheiro = document.getElementById('previewEngenheiro');
+
+let imagemSelecionada = null;
+
+uploadFoto.addEventListener('change', function(event) {
+  const file = event.target.files[0];
+
+  if (file) {
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+      imagemSelecionada = e.target.result;
+    };
+
+    reader.readAsDataURL(file);
+  }
+});
+
+btnEnviar.addEventListener('click', function() {
+  if (imagemSelecionada) {
+    previewEngenheiro.src = imagemSelecionada;
+    statusFuncionario.innerText = 'Em análise';
+    statusFuncionario.className = 'ok';
+    mensagemFuncionario.innerText = 'Aguardando resposta do engenheiro.';
+  }
+});
+
+btnAprovar.addEventListener('click', function() {
+  statusFuncionario.innerText = 'Aprovado';
+  statusFuncionario.className = 'ok';
+  mensagemFuncionario.innerText = 'Serviço aprovado pelo engenheiro. Pode continuar a obra.';
+});
+
+btnRecusar.addEventListener('click', function() {
+  statusFuncionario.innerText = 'Recusado';
+  statusFuncionario.className = 'erro';
+
+  if (textareaCorrecao.value.trim() !== '') {
+    mensagemFuncionario.innerText = 'Correção necessária: ' + textareaCorrecao.value;
+  }
+});
+</script>
+<div id="modalImagem" class="modal"> <span class="fechar" onclick="fecharImagem()">&times;</span> <img id="imagemExpandida"> </div> <script> function abrirImagem(src) { document.getElementById("modalImagem").style.display = "flex"; document.getElementById("imagemExpandida").src = src; } function fecharImagem() { document.getElementById("modalImagem").style.display = "none"; } </script>
+</body>
+</html>
